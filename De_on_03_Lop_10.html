@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173b67">
+<title>ĐỀ ÔN 03 - Lớp 10</title>
+<style>
+:root{--navy:#173b67;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ee;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(120deg,#173b67,#2563eb);color:#fff;padding:18px max(16px,calc((100% - 1100px)/2));}
+header h1{font-size:clamp(22px,4vw,30px);margin:0 0 4px}
+header p{margin:0;color:#e4edff}
+main{max-width:1100px;margin:18px auto;padding:0 14px 40px}
+.panel,.question,.result-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px #16345b0a}
+.start-panel{max-width:600px;margin:30px auto}
+h2{font-size:19px;margin:0 0 12px;color:var(--navy)}
+h3{font-size:17px;margin:0 0 10px}
+label.field{display:block;font-weight:650;margin:12px 0 5px}
+input[type=text],textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;color:var(--ink);min-height:46px}
+textarea{min-height:88px;resize:vertical}
+button.primary,button.secondary,button.warn{border:0;border-radius:11px;padding:12px 17px;font-weight:700;min-height:46px}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef7;color:#183653}.warn{background:#b91c1c;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px;box-shadow:0 5px 20px #0f172a12}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;font-size:20px;color:var(--navy)}
+.timer.danger{color:#b91c1c}
+.progress-track{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:10px 0 6px}
+.progress-fill{height:100%;width:0;background:#2563eb;transition:width .2s}
+.stats{font-size:13px;color:var(--muted)}
+.navgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px}
+.navnum{border:1px solid #cbd5e1;background:#fff;border-radius:8px;min-height:37px;font-weight:700;color:#334155;padding:4px}
+.navnum.answered{background:#dcfce7;border-color:#86efac;color:#166534}
+.navnum.flagged{outline:2px solid #f59e0b;outline-offset:-2px}
+.navnum.current{background:#dbeafe;border:2px solid #2563eb;color:#1d4ed8}
+.navnum.correct{background:#dcfce7}.navnum.incorrect{background:#fee2e2}.navnum.blank{background:#f1f5f9}
+.section-title{margin:22px 0 10px;padding:10px 13px;background:#eaf1fb;border-radius:10px;color:#173b67;font-weight:800}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.qnum{font-weight:800;color:var(--blue);white-space:nowrap}
+.qtext{font-weight:650;margin:8px 0 13px}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-height:47px;cursor:pointer}
+.option:has(input:checked){border-color:#60a5fa;background:#eff6ff}
+.option input{margin-top:5px;accent-color:#2563eb;transform:scale(1.15)}
+.option.correct-answer{background:#dcfce7;border-color:#4ade80}
+.option.wrong-answer{background:#fee2e2;border-color:#f87171}
+.flag{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:9px;padding:8px 10px;min-height:40px}
+.actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.actions .right{display:flex;gap:8px}
+.passage{background:#f8fafc;border-left:4px solid #93c5fd;padding:13px;border-radius:8px;margin:10px 0 14px}
+.feedback{font-size:14px;font-weight:700;margin-top:8px}
+.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.metric{background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:12px}
+.metric strong{display:block;font-size:23px;color:var(--navy)}
+.review-item{border-top:1px solid var(--line);padding:13px 0}
+.review-item:first-child{border-top:0}
+.review-item p{margin:5px 0}
+@media(min-width:800px){.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px;align-items:start}.sidebar{position:sticky;top:130px}.navgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:0 10px 30px}.panel,.question,.result-card{padding:14px;border-radius:13px}.navgrid{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.navnum{min-height:34px;font-size:13px}.result-grid{grid-template-columns:repeat(2,1fr)}.actions button{flex:1}.timer{font-size:18px}}
+@media print{body{background:#fff}.no-print,header .subtitle{display:none!important}main{max-width:none;margin:0;padding:0}.panel,.question,.result-card{box-shadow:none;break-inside:avoid}.review-item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ĐỀ ÔN 03</h1>
+  <p class="subtitle">Bài kiểm tra tiếng Anh · Lớp 10 · Thời gian làm bài: 25 phút · 24 câu</p>
+</header>
+<main>
+<section id="startScreen" class="panel start-panel">
+  <h2>Thông tin học sinh</h2>
+  <p class="muted">Vui lòng nhập thông tin trước khi bắt đầu. Thời gian chỉ chạy sau khi nhấn nút bắt đầu.</p>
+  <label class="field" for="studentName">Họ và tên <span style="color:#b91c1c">*</span></label>
+  <input id="studentName" type="text" autocomplete="name" placeholder="Nhập họ và tên" required>
+  <label class="field" for="studentClass">Lớp</label>
+  <input id="studentClass" type="text" value="10" placeholder="Lớp">
+  <p id="startError" class="feedback bad" aria-live="polite"></p>
+  <button class="primary" id="startBtn" style="width:100%">BẮT ĐẦU LÀM BÀI</button>
+</section>
+
+<section id="examScreen" class="hidden">
+  <div class="topbar">
+    <div class="topline">
+      <div><strong id="studentLabel"></strong> <span class="muted" id="classLabel"></span></div>
+      <div class="timer" id="timer" aria-live="off">25:00</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="stats" id="progressText">Đã trả lời 0/24 · Chưa trả lời 24 · Hoàn thành 0%</div>
+    <div class="navgrid" id="navGrid" aria-label="Điều hướng câu hỏi"></div>
+  </div>
+  <div class="exam-layout">
+    <div>
+      <div class="section-title">A. PHẦN TRẮC NGHIỆM KHÁCH QUAN</div>
+      <div id="questionHost"></div>
+      <div class="actions no-print">
+        <button class="secondary" id="prevBtn">← Previous</button>
+        <div class="right">
+          <button class="secondary" id="nextBtn">Next →</button>
+          <button class="warn" id="submitBtn">NỘP BÀI</button>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar no-print">
+      <div class="panel">
+        <h3>Trạng thái bài làm</h3>
+        <div class="stats" id="sideStats">0/24 câu đã trả lời</div>
+        <p class="stats">Màu xanh: đã trả lời<br>Viền cam: đánh dấu xem lại<br>Màu xanh dương: câu đang xem</p>
+        <button class="warn" id="submitBtn2" style="width:100%">NỘP BÀI</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="resultScreen" class="hidden">
+  <div class="result-card">
+    <h2>KẾT QUẢ BÀI KIỂM TRA</h2>
+    <p id="resultIdentity"></p>
+    <div class="result-grid">
+      <div class="metric"><span class="muted">Tổng số câu</span><strong>24</strong></div>
+      <div class="metric"><span class="muted">Trả lời đúng</span><strong id="correctCount">0</strong></div>
+      <div class="metric"><span class="muted">Trả lời sai</span><strong id="wrongCount">0</strong></div>
+      <div class="metric"><span class="muted">Bỏ trống</span><strong id="blankCount">0</strong></div>
+      <div class="metric"><span class="muted">Điểm (thang 10)</span><strong id="finalScore">0.00</strong></div>
+      <div class="metric"><span class="muted">Thời gian làm bài</span><strong id="duration" style="font-size:18px">--</strong></div>
+    </div>
+    <p class="stats" id="timeDetails"></p>
+    <button class="primary no-print" onclick="window.print()">IN KẾT QUẢ</button>
+  </div>
+  <div class="result-card">
+    <h2>ĐÁP ÁN VÀ BÀI LÀM</h2>
+    <div id="reviewHost"></div>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const DURATION_MS = 25 * 60 * 1000;
+const TOTAL = 24;
+const KEY = {
+  1:"A",2:"C",3:"B",4:"D",5:"D",6:"C",7:"A",8:"D",9:"B",10:"A",11:"D",12:"A",
+  13:"T",14:"NG",15:"F",16:"T",
+  17:"have donated",18:"came out",19:"to give",20:"participate",
+  21:"I would like to go to the concert, but I am too busy now.",
+  22:"It was a long journey, so she’s really tired now.",
+  23:"interested",24:"boring"
+};
+const questions = [
+{n:1,type:"mc",prompt:"Choose the word that has the underlined letter pronounced differently from the others.",options:["deliver","item","idol","identify"],labels:["A","B","C","D"]},
+{n:2,type:"mc",prompt:"Choose the word that has the underlined letter pronounced differently from the others.",options:["similar","smartphone","music","single"],labels:["A","B","C","D"]},
+{n:3,type:"mc",prompt:"Choose the word whose main stress is placed differently from the others.",options:["donate","single","receive","apply"],labels:["A","B","C","D"]},
+{n:4,type:"mc",prompt:"Choose the word whose main stress is placed differently from the others.",options:["performance","convenient","location","volunteer"],labels:["A","B","C","D"]},
+{n:5,type:"mc",prompt:"Choose one word or phrase - A, B, C or D - that best completes the sentence.<br><br>A (n)___________ is a person who decide on the result of a competition.",options:["engineer","volunteer","artist","judge"],labels:["A","B","C","D"]},
+{n:6,type:"mc",prompt:"My brother is very __________. He is always willing to give a lot of money to charity.",options:["careful","talented","generous","excited"],labels:["A","B","C","D"]},
+{n:7,type:"mc",prompt:"I _______________ my motorbike very fast when James called me.",options:["was driving","am driving","has driven","drive"],labels:["A","B","C","D"]},
+{n:8,type:"mc",prompt:"A(n) ____________is what you say or write that gives an opinion on or explains somebody/something",options:["award","device","record","comment"],labels:["A","B","C","D"]},
+{n:9,type:"mc",prompt:"The weather has been quite good _____________ Christmas.",options:["ago","since","for","by"],labels:["A","B","C","D"]},
+{n:10,type:"mc",prompt:"Last year, I ______________ to teach children in the remote areas.",options:["volunteered","volunteers","volunteering","volunteer"],labels:["A","B","C","D"]},
+{n:11,type:"mc",prompt:"Choose the underlined part that needs correction.<br><br>When Nam was a little boy, he wished becoming a famous singer.",options:["When","was","wished","becoming"],labels:["A","B","C","D"],prefix:"A. When　 B. was　 C. wished　 D. becoming"},
+{n:12,type:"mc",prompt:"Choose the underlined part that needs correction.<br><br>Studied with educational apps on tablet PC allows students to learn and communicate at the same time.",options:["Studied","with educational apps","on tablet PC","allows students"],labels:["A","B","C","D"]},
+{n:13,type:"tf",prompt:"A driverless car can move safely with the help of sensors."},
+{n:14,type:"tf",prompt:"Many people believe that using driverless cars will be a cheaper way to travel."},
+{n:15,type:"tf",prompt:"Driverless cars do not allow disabled people to control."},
+{n:16,type:"tf",prompt:"With the rising popularity of driverless cars, many people may lose their job."},
+{n:17,type:"text",prompt:"So far they (donate) _______________ more than 150 gifts of all kinds for children and old people."},
+{n:18,type:"text",prompt:"The first smartphone (come out) ________________ in 1992."},
+{n:19,type:"text",prompt:"Mai’s fans are planning (give) _____________ her a surprise present on her birthday."},
+{n:20,type:"text",prompt:"My father let me (participate) ________________ in the music band of the school."},
+{n:21,type:"text",prompt:"I would like to go to the concert. I am too busy now.",instruction:"Make compound sentences using the correct conjunctions (so, but, and, or) in brackets."},
+{n:22,type:"text",prompt:"It was a long journey. She’s really tired now.",instruction:"Make compound sentences using the correct conjunctions (so, but, and, or) in brackets."},
+{n:23,type:"text",prompt:"Helping people in remote areas made me feel (interest) ___________________."},
+{n:24,type:"text",prompt:"It’s (bore) _________________ to listen this kind of music."}
+];
+const passage = `A driverless car, also known as a self-driving car, is a vehicle which can move safely with little or no human control. To be able to do so, a driverless car often relies on a lot of sensors. These sensors help collect information about objects in their way and the best route to follow. Many people believe that driverless cars can help reduce the number of accidents on the roads. They also allow disabled people to control and travel around more easily.<br><br>Driverless cars are still in development in many countries and only some of them have been used on the road. For example, Waymo was the first company to offer driverless taxi rides to the general public in Arizona, the USA, in 2020. However, there are some challenges for the development of driverless cars. Many people are worried about safety, especially when there can be both driverless and manned cars on the roads. Others also raise their concern about job losses, as a large number of drivers may become unemployed in the future due to the rising popularity of driverless cars.`;
+let answers={},flags={},current=1,startedAt=0,deadline=0,student="",studentClass="",timerHandle=null,submitted=false;
+const STORE="de_on_03_attempt_v1";
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(STORE,JSON.stringify({answers,flags,current,startedAt,deadline,student,studentClass,submitted,submittedAt:window.examSubmittedAt||0}));}
+function load(){try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){return null}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function normalize(s){return String(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"").replace(/,\s*/g,", ")}
+function answered(q){return !!String(answers[q.n]||"").trim()}
+function renderNav(){
+  const grid=$("navGrid");grid.innerHTML="";
+  questions.forEach(q=>{const b=document.createElement("button");b.className="navnum"+(answered(q)?" answered":"")+(flags[q.n]?" flagged":"")+(q.n===current?" current":"");b.textContent=q.n;b.title="Câu "+q.n+(flags[q.n]?" · Xem lại":"");b.onclick=()=>{current=q.n;renderQuestion();save()};grid.appendChild(b)});
+  const count=questions.filter(answered).length,percent=Math.round(count/TOTAL*100);
+  $("progressFill").style.width=percent+"%";$("progressText").textContent=`Đã trả lời ${count}/${TOTAL} · Chưa trả lời ${TOTAL-count} · Hoàn thành ${percent}%`;$("sideStats").textContent=`${count}/24 câu đã trả lời`;
+}
+function renderQuestion(){
+ const q=questions[current-1],host=$("questionHost");
+ let html="";
+ if(current===13)html+=`<div class="passage">${passage}</div><p><strong>Read the following passage and decide whether the statements are true (T), false (F) or not given (NG). Tick (✓) the correct box.</strong></p>`;
+ if(current===17)html+=`<div class="section-title">B. PHẦN TỰ LUẬN</div><p><strong>Complete the following sentences using the correct form of the verbs in brackets.</strong></p>`;
+ if(current===19)html+=`<p><strong>Complete the sentences with the correct form (To-Infinitive or Bare infinitive) of the words in brackets.</strong></p>`;
+ if(current===21)html+=`<p><strong>Make compound sentences using the correct conjunctions (so, but, and, or) in brackets.</strong></p>`;
+ if(current===23)html+=`<p><strong>Complete the sentences with the correct form (-ed or -ing) of the words in brackets.</strong></p>`;
+ html+=`<article class="question"><div class="qhead"><span class="qnum">Câu ${q.n}/24</span><button class="flag" id="flagBtn">${flags[q.n]?"★ Đã đánh dấu xem lại":"☆ Đánh dấu xem lại"}</button></div><div class="qtext">${q.prompt}</div>`;
+ if(q.type==="mc"||q.type==="tf"){
+  const opts=q.type==="tf"?["T","F","NG"]:q.options.map((x,i)=>q.labels[i]+". "+x);
+  html+=`<div class="options">${opts.map((x,i)=>`<label class="option"><input type="radio" name="q${q.n}" value="${q.type==="tf"?x:q.labels[i]}" ${answers[q.n]===(q.type==="tf"?x:q.labels[i])?"checked":""}><span>${escapeHtml(x)}</span></label>`).join("")}</div>`;
+ }else{
+  html+=`<label class="field" for="answerInput">Câu trả lời</label><textarea id="answerInput" placeholder="Nhập câu trả lời...">${escapeHtml(answers[q.n]||"")}</textarea>`;
+ }
+ html+=`</article>`;
+ host.innerHTML=html;
+ $("flagBtn").onclick=()=>{flags[q.n]=!flags[q.n];renderQuestion();renderNav();save()};
+ host.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{answers[q.n]=el.value;renderNav();save()});
+ const inp=$("answerInput");if(inp)inp.oninput=()=>{answers[q.n]=inp.value;renderNav();save()};
+ $("prevBtn").disabled=current===1;$("nextBtn").disabled=current===24;
+ renderNav();
+}
+function fmt(ms){let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tick(){
+ if(submitted)return;
+ const left=deadline-Date.now();$("timer").textContent=fmt(left);$("timer").classList.toggle("danger",left<5*60*1000);
+ if(left<=0){clearInterval(timerHandle);finish(true)}
+}
+function begin(){
+ const name=$("studentName").value.trim();if(!name){$("startError").textContent="Vui lòng nhập họ và tên trước khi bắt đầu.";return}
+ student=name;studentClass=$("studentClass").value.trim();startedAt=Date.now();deadline=startedAt+DURATION_MS;submitted=false;
+ $("studentLabel").textContent=student;$("classLabel").textContent=studentClass?("· Lớp "+studentClass):"";
+ $("startScreen").classList.add("hidden");$("examScreen").classList.remove("hidden");renderQuestion();save();tick();timerHandle=setInterval(tick,250);
+}
+function confirmSubmit(){
+ if(submitted)return;
+ const missing=TOTAL-questions.filter(answered).length;
+ const msg=missing?`Bạn còn ${missing} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`:"Bạn có chắc chắn muốn nộp bài không?";
+ if(confirm(msg))finish(false);
+}
+function grade(q){
+ const a=String(answers[q.n]||"").trim();
+ if(!a)return false;
+ if(q.type==="text")return normalize(a)===normalize(KEY[q.n]);
+ return a===KEY[q.n];
+}
+function finish(auto){
+ if(submitted)return;
+ submitted=true;clearInterval(timerHandle);window.examSubmittedAt=Date.now();save();
+ const correct=questions.filter(grade).length,blank=questions.filter(q=>!answered(q)).length,wrong=TOTAL-correct-blank;
+ const score=(correct/TOTAL*10).toFixed(2);
+ $("examScreen").classList.add("hidden");$("resultScreen").classList.remove("hidden");
+ $("resultIdentity").textContent=`Học sinh: ${student}${studentClass?" · Lớp "+studentClass:""} · ĐỀ ÔN 03`;
+ $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("blankCount").textContent=blank;$("finalScore").textContent=score;
+ $("duration").textContent=fmt(Math.max(0,window.examSubmittedAt-startedAt));
+ $("timeDetails").textContent=`Bắt đầu: ${new Date(startedAt).toLocaleString("vi-VN")} · Nộp bài: ${new Date(window.examSubmittedAt).toLocaleString("vi-VN")}${auto?" · Bài thi được tự động nộp khi hết giờ.":""}`;
+ renderReview();save();window.scrollTo({top:0,behavior:"smooth"});
+}
+function correctText(q){
+ if(q.type==="mc")return KEY[q.n]+". "+q.options["ABCD".indexOf(KEY[q.n])];
+ if(q.type==="tf")return KEY[q.n];
+ return KEY[q.n];
+}
+function renderReview(){
+ $("reviewHost").innerHTML=questions.map(q=>{
+  const a=String(answers[q.n]||"").trim(),ok=grade(q),blank=!a;
+  let chosen=a||"Không trả lời";
+  if(q.type==="mc"&&a)chosen=a+". "+q.options["ABCD".indexOf(a)];
+  return `<div class="review-item"><strong>Câu ${q.n} · <span class="${blank?"muted":ok?"good":"bad"}">${blank?"Bỏ trống":ok?"Đúng":"Sai"}</span></strong><p>${q.prompt}</p><p>Đáp án của học sinh: <strong>${escapeHtml(chosen)}</strong></p><p>Đáp án đúng: <strong class="good">${escapeHtml(correctText(q))}</strong></p></div>`;
+ }).join("");
+}
+$("startBtn").onclick=begin;$("prevBtn").onclick=()=>{if(current>1){current--;renderQuestion();save()}};
+$("nextBtn").onclick=()=>{if(current<TOTAL){current++;renderQuestion();save()}};
+$("submitBtn").onclick=confirmSubmit;$("submitBtn2").onclick=confirmSubmit;
+window.addEventListener("beforeunload",()=>{if(startedAt&&!submitted)save()});
+const old=load();
+if(old){
+ answers=old.answers||{};flags=old.flags||{};current=old.current||1;startedAt=old.startedAt||0;deadline=old.deadline||0;student=old.student||"";studentClass=old.studentClass||"";submitted=!!old.submitted;window.examSubmittedAt=old.submittedAt||0;
+ if(startedAt){
+  $("startScreen").classList.add("hidden");
+  if(submitted){$("resultScreen").classList.remove("hidden");$("studentLabel").textContent=student;renderReview();const c=questions.filter(grade).length,b=questions.filter(q=>!answered(q)).length;$("resultIdentity").textContent=`Học sinh: ${student}${studentClass?" · Lớp "+studentClass:""} · ĐỀ ÔN 03`;$("correctCount").textContent=c;$("wrongCount").textContent=TOTAL-c-b;$("blankCount").textContent=b;$("finalScore").textContent=(c/TOTAL*10).toFixed(2);$("duration").textContent=fmt(Math.max(0,window.examSubmittedAt-startedAt));$("timeDetails").textContent=`Bắt đầu: ${new Date(startedAt).toLocaleString("vi-VN")} · Nộp bài: ${new Date(window.examSubmittedAt).toLocaleString("vi-VN")}`;}
+  else if(Date.now()>=deadline){$("examScreen").classList.remove("hidden");finish(true)}
+  else{$("examScreen").classList.remove("hidden");$("studentLabel").textContent=student;$("classLabel").textContent=studentClass?("· Lớp "+studentClass):"";renderQuestion();tick();timerHandle=setInterval(tick,250)}
+ }
+}
+</script>
+</body>
+</html>
